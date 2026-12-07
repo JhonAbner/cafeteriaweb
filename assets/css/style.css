@@ -1,0 +1,1262 @@
+/* ================================================
+   CAFETERIA AROMA — FOLHA DE ESTILOS ÚNICA (style.css)
+   Organizada por: Base, Layout Compartilhado, Páginas e Responsividade
+================================================ */
+
+/* ================================================
+   1. RESET & VARIÁVEIS
+================================================ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --marrom-escuro: #3b1f0e;
+  --marrom: #6b3a1f;
+  --caramelo: #c47c3a;
+  --creme: #fdf5ec;
+  --bege: #f0e0c8;
+  --branco: #ffffff;
+  --texto: #3b2a1a;
+  --cinza-leve: #f5f0eb;
+
+  /* Paleta complementar / Reservas */
+  --espresso: #2e1b12;
+  --mocha: #6b3f2a;
+  --latte: #e8d9c4;
+  --papel: #f6f0e7;
+  --cereja: #a8352b;
+  --tinta: #231710;
+  --linha: #d4c3ab;
+  --raio: 10px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background-color: var(--creme);
+  color: var(--texto);
+}
+
+/* Link de acessibilidade */
+.pular {
+  position: absolute;
+  left: -999px;
+  background: var(--espresso);
+  color: #fff;
+  padding: 0.5rem 1rem;
+}
+
+.pular:focus {
+  left: 0;
+  top: 0;
+  z-index: 200;
+}
+
+/* ================================================
+   2. COMPONENTES COMPARTILHADOS (Navbar, Hero, Container, Rodapé)
+================================================ */
+.topo {
+  background: var(--espresso);
+  color: var(--latte);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding: 1rem clamp(1rem, 5vw, 3rem);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.5rem;
+  color: var(--bege);
+  text-decoration: none;
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  line-height: 1.15;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo svg,
+.logo img {
+  width: 32px;
+  height: 32px;
+}
+
+.topo ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+}
+
+.topo nav a {
+  color: var(--latte);
+  text-decoration: none;
+  padding: 0.35rem 0;
+  border-bottom: 2px solid transparent;
+  font-size: 0.95rem;
+  transition: border-color 0.25s;
+}
+
+.topo nav a:hover {
+  border-bottom-color: var(--latte);
+}
+
+.topo nav a[aria-current="page"] {
+  border-bottom-color: var(--cereja);
+  font-weight: 700;
+}
+
+/* Banner Hero */
+.hero {
+  position: relative;
+  height: 380px;
+  overflow: hidden;
+}
+
+.hero.hero-cardapio {
+  height: 280px;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 10, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.hero-overlay h1 {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-size: 3rem;
+  color: var(--branco);
+  margin-bottom: 10px;
+}
+
+.hero-overlay p {
+  font-size: 1.15rem;
+  color: var(--bege);
+  font-weight: 300;
+}
+
+/* Container e Títulos de Seção */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 24px;
+}
+
+.section-title {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  color: var(--marrom);
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--caramelo);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* Rodapé */
+.rodape {
+  background: var(--espresso);
+  color: var(--latte);
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+
+.rodape p {
+  margin: 0.2rem 0;
+}
+
+.rodape a {
+  color: var(--latte);
+}
+
+/* ================================================
+   3. PÁGINA INICIAL — CARROSSEL EM FOCO
+================================================ */
+.carrossel-foco {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  height: 450px;
+  margin: 50px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.carrossel-foco img {
+  position: absolute;
+  width: 320px;
+  height: 380px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.img1 {
+  animation: ciclo1 9s infinite ease-in-out;
+}
+
+.img2 {
+  animation: ciclo2 9s infinite ease-in-out;
+}
+
+.img3 {
+  animation: ciclo3 9s infinite ease-in-out;
+}
+
+@keyframes ciclo1 {
+  0%,
+  25% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+    z-index: 2;
+  }
+
+  33%,
+  58% {
+    transform: translateX(-75%) scale(0.8);
+    opacity: 0.4;
+    z-index: 1;
+  }
+
+  66%,
+  91% {
+    transform: translateX(75%) scale(0.8);
+    opacity: 0.4;
+    z-index: 1;
+  }
+
+  100% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+    z-index: 2;
+  }
+}
+
+@keyframes ciclo2 {
+  0%,
+  25% {
+    transform: translateX(75%) scale(0.8);
+    opacity: 0.4;
+    z-index: 1;
+  }
+
+  33%,
+  58% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+    z-index: 2;
+  }
+
+  66%,
+  91% {
+    transform: translateX(-75%) scale(0.8);
+    opacity: 0.4;
+    z-index: 1;
+  }
+
+  100% {
+    transform: translateX(75%) scale(0.8);
+    opacity: 0.4;
+    z-index: 1;
+  }
+}
+
+@keyframes ciclo3 {
+  0%,
+  25% {
+    transform: translateX(-75%) scale(0.8);
+    opacity: 0.4;
+    z-index: 1;
+  }
+
+  33%,
+  58% {
+    transform: translateX(75%) scale(0.8);
+    opacity: 0.4;
+    z-index: 1;
+  }
+
+  66%,
+  91% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+    z-index: 2;
+  }
+
+  100% {
+    transform: translateX(-75%) scale(0.8);
+    opacity: 0.4;
+    z-index: 1;
+  }
+}
+
+/* ================================================
+   4. PÁGINA SOBRE NÓS, EQUIPE, HORÁRIOS, LOCALIZAÇÃO & CONTATO
+================================================ */
+.sobre-section {
+  background-color: var(--branco);
+}
+
+.sobre-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.sobre-text h2 {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-size: 1.8rem;
+  color: var(--marrom);
+  margin-bottom: 20px;
+}
+
+.sobre-text p {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #555;
+  margin-bottom: 14px;
+}
+
+.sobre-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  background: var(--cinza-leve);
+  border-left: 4px solid var(--caramelo);
+  border-radius: 8px;
+  padding: 20px 24px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+  transform: translateX(6px);
+  box-shadow: 2px 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.card-icon {
+  font-size: 1.6rem;
+}
+
+.card h3 {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  color: var(--marrom);
+  margin: 6px 0 4px;
+}
+
+.card p {
+  font-size: 0.92rem;
+  color: #666;
+}
+
+/* Equipe */
+.equipe-section {
+  background-color: var(--creme);
+}
+
+.equipe-grid {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.equipe-grid .membro {
+  flex: 0 1 160px;
+}
+
+.membro {
+  text-align: center;
+  transition: transform 0.25s;
+}
+
+.membro:hover {
+  transform: translateY(-6px);
+}
+
+.avatar {
+  font-size: 4rem;
+  background: var(--bege);
+  border-radius: 50%;
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  border: 3px solid var(--caramelo);
+}
+
+.membro h4 {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  color: var(--marrom-escuro);
+}
+
+.membro p {
+  font-size: 0.88rem;
+  color: #888;
+  margin-top: 4px;
+}
+
+/* Horário */
+.horario-section {
+  background-color: var(--marrom-escuro);
+}
+
+.horario-section .section-title {
+  color: var(--caramelo);
+}
+
+.horario-tabela {
+  max-width: 500px;
+  margin: 0 auto;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.horario-linha {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--bege);
+  font-size: 0.97rem;
+}
+
+.horario-linha.destaque {
+  background: rgba(196, 124, 58, 0.25);
+  color: var(--caramelo);
+  font-weight: 700;
+}
+
+/* Localização */
+.localizacao-section {
+  background-color: var(--branco);
+}
+
+.localizacao-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.localizacao-info p {
+  font-size: 0.97rem;
+  line-height: 2;
+  color: #555;
+}
+
+.mapa-wrapper {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 3px solid var(--bege);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.mapa-wrapper iframe {
+  width: 100%;
+  height: 280px;
+  border: none;
+  display: block;
+}
+
+/* Animação ao rolar (ativada via JS na página Sobre) */
+.animar-scroll .card,
+.animar-scroll .membro,
+.animar-scroll .contato-item,
+.animar-scroll .horario-linha {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.animar-scroll .card.visivel,
+.animar-scroll .membro.visivel,
+.animar-scroll .contato-item.visivel,
+.animar-scroll .horario-linha.visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Contato */
+.contato-section {
+  background-color: var(--creme);
+}
+
+.contato-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.contato-info {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contato-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.contato-icon {
+  font-size: 1.6rem;
+  margin-top: 2px;
+}
+
+.contato-item strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--marrom);
+  margin-bottom: 2px;
+}
+
+.contato-item p {
+  font-size: 0.92rem;
+  color: #666;
+}
+
+.contato-form {
+  background: var(--branco);
+  border-radius: 12px;
+  padding: 36px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+}
+
+.contato-form h3 {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-size: 1.4rem;
+  color: var(--marrom);
+  margin-bottom: 24px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--marrom);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--bege);
+  border-radius: 8px;
+  font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+  background: var(--creme);
+  color: var(--texto);
+  transition: border-color 0.25s;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--caramelo);
+}
+
+#btn-enviar {
+  width: 100%;
+  padding: 13px;
+  background-color: var(--caramelo);
+  color: var(--branco);
+  border: none;
+  border-radius: 8px;
+  font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.25s, transform 0.15s;
+}
+
+#btn-enviar:hover {
+  background-color: var(--marrom);
+  transform: translateY(-2px);
+}
+
+.form-feedback {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.93rem;
+  min-height: 20px;
+}
+
+/* ================================================
+   5. PÁGINA CARDÁPIO
+================================================ */
+.filtro-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 48px;
+}
+
+.filtro-btn {
+  font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--marrom);
+  background: var(--branco);
+  border: 1.5px solid var(--bege);
+  border-radius: 999px;
+  padding: 9px 22px;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.15s;
+}
+
+.filtro-btn:hover {
+  border-color: var(--caramelo);
+  transform: translateY(-2px);
+}
+
+.filtro-btn.ativo {
+  background: var(--caramelo);
+  border-color: var(--caramelo);
+  color: var(--branco);
+}
+
+.filtro-btn:focus-visible {
+  outline: 3px solid var(--caramelo);
+  outline-offset: 2px;
+}
+
+.destaques-section {
+  background-color: var(--branco);
+}
+
+.destaques-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.destaque {
+  background: var(--creme);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(59, 31, 14, 0.1);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.destaque:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 26px rgba(59, 31, 14, 0.16);
+}
+
+.destaque img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+}
+
+.destaque-info {
+  padding: 20px 22px 24px;
+}
+
+.destaque-info h3 {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  color: var(--marrom);
+  margin-bottom: 6px;
+}
+
+.destaque-info p {
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: #666;
+  margin-bottom: 14px;
+}
+
+.preco-tag {
+  display: inline-block;
+  background: var(--caramelo);
+  color: var(--branco);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+
+.menu-section {
+  background-color: var(--creme);
+}
+
+.categoria {
+  background: var(--branco);
+  border-radius: 16px;
+  padding: 36px 40px 28px;
+  margin-bottom: 32px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  border-top: 4px solid var(--caramelo);
+}
+
+.categoria[hidden] {
+  display: none;
+}
+
+.categoria-titulo {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-size: 1.6rem;
+  color: var(--marrom);
+  margin-bottom: 4px;
+}
+
+.categoria-sub {
+  font-size: 0.92rem;
+  color: #888;
+  margin-bottom: 28px;
+}
+
+.menu-lista {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 56px;
+}
+
+.item-topo {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.item-topo h4 {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  color: var(--marrom-escuro);
+  font-weight: 600;
+}
+
+.item-linha {
+  flex: 1;
+  border-bottom: 2px dotted var(--caramelo);
+  opacity: 0.55;
+  transform: translateY(-4px);
+}
+
+.item-preco {
+  font-weight: 700;
+  color: var(--caramelo);
+  white-space: nowrap;
+}
+
+.item p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #777;
+  margin-top: 4px;
+}
+
+.item-tamanhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tamanho-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  font-size: 0.8rem;
+  color: var(--marrom);
+  background: var(--cinza-leve);
+  border: 1px solid var(--bege);
+  border-radius: 999px;
+  padding: 3px 10px;
+  line-height: 1.35;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.tamanho-pill strong {
+  color: var(--marrom-escuro);
+  font-weight: 600;
+}
+
+.tamanho-pill .tamanho-preco {
+  color: var(--caramelo);
+  font-weight: 700;
+}
+
+.tamanho-pill:hover {
+  background: var(--branco);
+  border-color: var(--caramelo);
+}
+
+.cardapio-nota {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #888;
+  line-height: 1.7;
+  margin-top: 12px;
+}
+
+/* ================================================
+   6. PÁGINA RESERVAS
+================================================ */
+body.pagina-reserva {
+  color: var(--tinta);
+  background: var(--papel);
+  line-height: 1.55;
+}
+
+.pagina-reserva h1,
+.pagina-reserva h2 {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.pagina-reserva main a:not(.botao) {
+  color: var(--mocha);
+}
+
+.pagina-reserva :focus-visible {
+  outline: 3px solid var(--cereja);
+  outline-offset: 2px;
+}
+
+.pagina-reserva main {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 2.5rem clamp(1rem, 5vw, 2rem) 3rem;
+}
+
+.intro {
+  margin-bottom: 2rem;
+}
+
+.intro h1 {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  color: var(--espresso);
+}
+
+.intro p {
+  max-width: 52ch;
+  margin: 0.75rem 0 0;
+  font-size: 1.1rem;
+}
+
+.layout {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.painel-form {
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: clamp(1.25rem, 4vw, 2rem);
+}
+
+.painel-form h2,
+.painel-info h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1.25rem;
+  color: var(--espresso);
+}
+
+.painel-info {
+  background: var(--espresso);
+  color: var(--latte);
+  border-radius: var(--raio);
+  padding: clamp(1.25rem, 4vw, 2rem);
+  align-self: start;
+}
+
+.painel-info h2 {
+  color: #fff;
+}
+
+.horarios {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+}
+
+.horarios li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(232, 217, 196, 0.25);
+}
+
+.painel-info p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* Formulário de Reserva */
+.campo {
+  margin-bottom: 1.1rem;
+}
+
+.linha {
+  display: grid;
+  gap: 0 1rem;
+}
+
+.pagina-reserva label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.opcional {
+  font-weight: 400;
+  color: var(--mocha);
+}
+
+.pagina-reserva input,
+.pagina-reserva select,
+.pagina-reserva textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--tinta);
+  background: var(--papel);
+  border: 1.5px solid var(--linha);
+  border-radius: 8px;
+  padding: 0.7rem 0.8rem;
+  min-height: 3rem;
+}
+
+.pagina-reserva textarea {
+  resize: vertical;
+}
+
+.pagina-reserva input:focus,
+.pagina-reserva select:focus,
+.pagina-reserva textarea:focus {
+  border-color: var(--mocha);
+  outline: 3px solid rgba(107, 63, 42, 0.25);
+  outline-offset: 0;
+}
+
+.pagina-reserva input.invalido,
+.pagina-reserva select.invalido {
+  border-color: var(--cereja);
+  background: #fff6f4;
+}
+
+.erro {
+  color: var(--cereja);
+  font-size: 0.875rem;
+  margin: 0.3rem 0 0;
+  min-height: 1.2em;
+}
+
+.botao {
+  display: inline-block;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  background: var(--cereja);
+  color: #fff;
+  border: 2px solid var(--cereja);
+  border-radius: 8px;
+  padding: 0.85rem 1.5rem;
+  min-height: 3rem;
+  cursor: pointer;
+  width: 100%;
+}
+
+.botao:hover {
+  background: #8c2a21;
+  border-color: #8c2a21;
+}
+
+.botao.secundario {
+  background: transparent;
+  color: var(--mocha);
+  border-color: var(--mocha);
+}
+
+.botao.secundario:hover {
+  background: var(--latte);
+}
+
+/* Confirmação da Reserva */
+.confirmacao[hidden] {
+  display: none;
+}
+
+.confirmacao p {
+  margin: 0 0 1rem;
+}
+
+#resumo {
+  margin: 0 0 1.5rem;
+  border-top: 1px solid var(--linha);
+}
+
+#resumo div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+#resumo dt {
+  color: var(--mocha);
+}
+
+#resumo dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.acoes {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* Modal de Confirmação */
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(35, 23, 16, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1000;
+  animation: modalFadeIn 0.25s ease-out;
+}
+
+.modal-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: calc(var(--raio) + 4px);
+  padding: 2.25rem 2rem 2rem;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 16px 36px rgba(46, 27, 18, 0.25);
+  animation: modalPopIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-fechar {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--mocha);
+  cursor: pointer;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.modal-fechar:hover {
+  background: var(--papel);
+  color: var(--cereja);
+}
+
+.modal-icone {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1.25rem;
+  background: #eaf5ea;
+  color: #27ae60;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-card h3 {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-size: 1.6rem;
+  color: var(--espresso);
+  margin: 0 0 0.75rem;
+}
+
+.modal-texto {
+  font-size: 1rem;
+  color: var(--tinta);
+  line-height: 1.5;
+  margin: 0 0 1.5rem;
+}
+
+.modal-acoes {
+  display: flex;
+  justify-content: center;
+}
+
+.modal-acoes .botao {
+  min-width: 160px;
+  width: auto;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ================================================
+   7. RESPONSIVIDADE & ACESSIBILIDADE
+================================================ */
+@media (min-width: 640px) {
+  .linha {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .linha.tres {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .acoes {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .botao {
+    width: auto;
+  }
+
+  .pagina-reserva form .botao {
+    min-width: 14rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: 1.7fr 1fr;
+    align-items: start;
+  }
+}
+
+@media (max-width: 900px) {
+  .destaques-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .sobre-grid,
+  .localizacao-grid,
+  .contato-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-overlay h1 {
+    font-size: 2rem;
+  }
+
+  .hero {
+    height: 260px;
+  }
+
+  .hero.hero-cardapio {
+    height: 220px;
+  }
+
+  .destaques-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .categoria {
+    padding: 28px 22px 22px;
+  }
+
+  .menu-lista {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

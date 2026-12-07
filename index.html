@@ -4,48 +4,47 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sobre Nós | Cafeteria Aroma</title>
+    <title>Início | Cafeteria Aroma</title>
     <meta name="description"
-        content="Conheça a Cafeteria Aroma — nossa história, localização e como entrar em contato conosco." />
+        content="Conheça a Cafeteria Aroma — cafés especiais, doces artesanais, reservas e muito carinho." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
         href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600&display=swap"
         rel="stylesheet" />
-    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 
 <body>
 
     <!-- CABEÇALHO / NAV -->
-    <!-- CABEÇALHO / NAV (Estilo Reserva) -->
     <header class="topo">
-        <a class="logo" href="index.html"><img src="logocafeteria.svg" alt="Ícone Aroma"></a>
+        <a class="logo" href="index.html"><img src="assets/img/logocafeteria.svg" alt="Ícone Aroma"></a>
         <nav aria-label="Navegação principal">
             <ul>
                 <li><a href="index.html" aria-current="page">Início</a></li>
-                <li><a href="cardapio/cardapio.html">Cardápio</a></li>
-                <li><a href="reserva/reserva.html">Reservas</a></li>
-                <li><a href="sobre/sobre.html#sobre">Sobre nós</a></li>
-                <li><a href="sobre/sobre.html#contato">Contato</a></li>
+                <li><a href="pages/cardapio.html">Cardápio</a></li>
+                <li><a href="pages/reserva.html">Reservas</a></li>
+                <li><a href="pages/sobre.html#sobre">Sobre nós</a></li>
+                <li><a href="pages/sobre.html#contato">Contato</a></li>
             </ul>
         </nav>
     </header>
     <!-- BANNER HERO -->
-    <section class="hero" id="sobre">
-        <img src="banner.png" alt="Interior da cafeteria" class="hero-img" />
+    <section class="hero" id="inicio">
+        <img src="assets/img/banner.png" alt="Interior da cafeteria" class="hero-img" />
         <div class="hero-overlay">
             <h1>Cafeteria Aroma</h1>
             <p>Um lugar feito com amor, café e muito carinho.</p>
         </div>
     </section>
 
-    <section id="sobre">
+    <section id="destaques">
         <!-- O carrossel deve ficar aqui dentro -->
         <div class="carrossel-foco">
-            <img src="cafe.jpg" alt="Café quentinho moído na hora!" class="img1">
-            <img src="bolo.jpg" alt="Bolo de Chocolate com aroma especial" class="img2">
-            <img src="croissant.jpg" alt="Croissant Recheado, do jeito que o povo gosta!" class="img3">
+            <img src="assets/img/cafe.jpg" alt="Café quentinho moído na hora!" class="img1">
+            <img src="assets/img/bolo.jpg" alt="Bolo de Chocolate com aroma especial" class="img2">
+            <img src="assets/img/croissant.jpg" alt="Croissant Recheado, do jeito que o povo gosta!" class="img3">
         </div>
     </section>
 
@@ -119,9 +118,10 @@
     <!-- RODAPÉ -->
     <footer class="rodape">
         <p>© 2026 Cafeteria Aroma. Feito com amor, café e carinho.</p>
-        <p><a href="sobre/sobre.html#localizacao">Localização</a></p>
+        <p><a href="pages/sobre.html#localizacao">Localização</a></p>
     </footer>
 
+    <script src="assets/js/main.js"></script>
 </body>
 
 </html>
