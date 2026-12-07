@@ -484,8 +484,55 @@ if (painelAdmin) {
     await Promise.all([carregarResumoGeral(), carregarReservas(), carregarMensagens()]);
   });
 
+  let sessaoEncerrada = false;
+
+  async function encerrarSessaoAdmin() {
+    if (sessaoEncerrada) return;
+    sessaoEncerrada = true;
+    await fetch(API_AUTH + "?acao=logout", {
+      method: "POST",
+      credentials: "same-origin",
+      keepalive: true
+    });
+  }
+
+  function encerrarSessaoBeacon() {
+    if (sessaoEncerrada) return;
+    sessaoEncerrada = true;
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(API_AUTH + "?acao=logout");
+    } else {
+      fetch(API_AUTH + "?acao=logout", {
+        method: "POST",
+        credentials: "same-origin",
+        keepalive: true
+      });
+    }
+  }
+
+  document.querySelectorAll("a[href]").forEach(link => {
+    link.addEventListener("click", async e => {
+      const href = link.getAttribute("href");
+      if (!href || href.startsWith("#")) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.target === "_blank") {
+        encerrarSessaoBeacon();
+        return;
+      }
+      e.preventDefault();
+      try {
+        await encerrarSessaoAdmin();
+      } finally {
+        window.location.href = link.href;
+      }
+    });
+  });
+
+  window.addEventListener("pagehide", () => {
+    encerrarSessaoBeacon();
+  });
+
   btnLogout.addEventListener("click", async () => {
-    await fetch(API_AUTH + "?acao=logout", { method: "POST", credentials: "same-origin" });
+    await encerrarSessaoAdmin();
     window.location.replace("admin-login.html");
   });
 
