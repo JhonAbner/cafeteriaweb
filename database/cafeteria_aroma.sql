@@ -50,12 +50,11 @@ CREATE TABLE IF NOT EXISTS mensagens_contato (
   criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- Administrador inicial de exemplo para testes locais
--- (Troque a senha em produção; o hash abaixo corresponde a "Admin@123")
+-- Administrador inicial de exemplo para testes locais, o hash abaixo corresponde a "Admin@123")
 INSERT INTO administradores (nome, email, senha_hash)
 VALUES (
   'Administrador Aroma',
   'admin@cafeteriaaroma.com.br',
-  '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'
+  '$2y$10$DX6miMxFsePY9f1k/EQcQetYG8Ah3tNsd5M5Bq7FZl.Zsy9BpKXFW'
 )
-ON DUPLICATE KEY UPDATE nome = VALUES(nome);
+ON DUPLICATE KEY UPDATE nome = VALUES(nome), senha_hash = VALUES(senha_hash);

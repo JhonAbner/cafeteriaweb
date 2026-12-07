@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login Administrativo | Cafeteria Aroma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="pagina-reserva">
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="topo">
+    <a class="logo" href="../index.html"><img src="../assets/img/logocafeteria.svg" alt="Ícone Aroma"></a>
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li><a href="../index.html">Início</a></li>
+        <li><a href="cardapio.html">Cardápio</a></li>
+        <li><a href="reserva.html">Reservas</a></li>
+        <li><a href="sobre.html#sobre">Sobre nós</a></li>
+        <li><a href="sobre.html#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <div class="admin-login-wrapper">
+      <section class="admin-login-card" aria-labelledby="titulo-login">
+        <h1 id="titulo-login">Área Administrativa</h1>
+        <p class="admin-login-sub">Entre com sua conta de administrador para gerenciar reservas e mensagens.</p>
+
+        <form id="form-admin-login" novalidate>
+          <div class="campo">
+            <label for="admin-email">E-mail</label>
+            <input type="email" id="admin-email" name="email" autocomplete="email"
+              placeholder="admin@cafeteriaaroma.com.br" required>
+          </div>
+
+          <div class="campo">
+            <label for="admin-senha">Senha</label>
+            <input type="password" id="admin-senha" name="senha" autocomplete="current-password"
+              placeholder="Digite sua senha" required>
+          </div>
+
+          <button type="submit" class="botao" id="btn-login" style="width: 100%;">Entrar</button>
+
+          <div id="login-feedback" class="alerta-msg erro-msg" role="alert" hidden></div>
+        </form>
+
+        <p class="admin-dica">
+          <a href="reserva.html">← Voltar para reservas</a>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <p>© 2026 Cafeteria Aroma. Feito com amor, café e carinho.</p>
+    <p><a href="sobre.html#localizacao">Localização</a></p>
+  </footer>
+
+  <script src="../assets/js/admin.js"></script>
+</body>
+
+</html>

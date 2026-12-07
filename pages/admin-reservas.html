@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel Administrativo | Cafeteria Aroma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="pagina-reserva">
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="topo">
+    <a class="logo" href="../index.html"><img src="../assets/img/logocafeteria.svg" alt="Ícone Aroma"></a>
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li><a href="../index.html">Início</a></li>
+        <li><a href="cardapio.html">Cardápio</a></li>
+        <li><a href="reserva.html">Reservas</a></li>
+        <li><a href="sobre.html#sobre">Sobre nós</a></li>
+        <li><a href="sobre.html#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section id="painel-admin" hidden>
+      <div class="admin-topo-bar">
+        <div>
+          <h1>Painel Administrativo</h1>
+          <p class="admin-usuario">Conectado como: <span id="admin-nome">Administrador</span></p>
+        </div>
+        <div class="admin-topo-acoes">
+          <button type="button" id="btn-atualizar-admin" class="botao secundario botao-pequeno">Atualizar dados</button>
+          <button type="button" id="btn-logout" class="botao botao-perigo botao-pequeno">Sair</button>
+        </div>
+      </div>
+
+      <div class="admin-resumo" id="admin-resumo">
+        <div class="admin-stat"><strong id="stat-total">0</strong><span>Total de reservas</span></div>
+        <div class="admin-stat"><strong id="stat-pendentes">0</strong><span>Pendentes</span></div>
+        <div class="admin-stat"><strong id="stat-aceitas">0</strong><span>Aceitas</span></div>
+        <div class="admin-stat"><strong id="stat-recusadas">0</strong><span>Recusadas</span></div>
+      </div>
+
+      <div class="admin-tabs" role="tablist" aria-label="Seções do painel">
+        <button type="button" class="filtro-btn ativo" data-tab="reservas" role="tab" aria-selected="true">Reservas</button>
+        <button type="button" class="filtro-btn" data-tab="mensagens" role="tab" aria-selected="false">Mensagens de Contato</button>
+      </div>
+
+      <div id="admin-feedback" class="alerta-msg" role="status" aria-live="polite" hidden></div>
+
+      <!-- Aba Reservas -->
+      <section id="aba-reservas" class="admin-painel">
+        <div class="admin-filtros" role="group" aria-label="Filtrar reservas por status">
+          <button type="button" class="filtro-btn ativo" data-status="">Todas</button>
+          <button type="button" class="filtro-btn" data-status="pendente">Pendentes</button>
+          <button type="button" class="filtro-btn" data-status="aceita">Aceitas</button>
+          <button type="button" class="filtro-btn" data-status="recusada">Recusadas</button>
+          <button type="button" class="filtro-btn" data-status="cancelada">Canceladas</button>
+        </div>
+
+        <div id="lista-admin-reservas" class="admin-cards-grid"></div>
+      </section>
+
+      <!-- Aba Mensagens -->
+      <section id="aba-mensagens" class="admin-painel" hidden>
+        <div id="lista-admin-mensagens" class="admin-cards-grid"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>© 2026 Cafeteria Aroma. Feito com amor, café e carinho.</p>
+    <p><a href="sobre.html#localizacao">Localização</a></p>
+  </footer>
+
+  <!-- Modal para recusa de reserva -->
+  <div id="modal-recusa" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-recusa-titulo">
+    <div class="modal-card modal-alinhado-esquerda">
+      <button type="button" class="modal-fechar" id="modal-recusa-fechar" aria-label="Fechar janela">&times;</button>
+      <h3 id="modal-recusa-titulo">Recusar reserva</h3>
+      <p class="modal-texto" style="margin-bottom: 1rem;">Você pode personalizar a mensagem de resposta para o cliente ou deixar em branco para enviar a mensagem padrão.</p>
+      <form id="form-recusa">
+        <div class="campo">
+          <label for="recusa-mensagem">Mensagem ao cliente</label>
+          <textarea id="recusa-mensagem" rows="4"
+            placeholder="No momento o restaurante está com a capacidade completa para este horário. Entre em contato conosco para combinarmos outro horário ou data!"></textarea>
+        </div>
+        <div class="modal-acoes">
+          <button type="button" id="modal-recusa-cancelar" class="botao secundario botao-pequeno">Cancelar</button>
+          <button type="submit" id="btn-confirmar-recusa" class="botao botao-pequeno">Confirmar recusa</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../assets/js/admin.js"></script>
+</body>
+
+</html>

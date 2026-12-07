@@ -1184,7 +1184,354 @@ body.pagina-reserva {
 }
 
 /* ================================================
-   7. RESPONSIVIDADE & ACESSIBILIDADE
+   7. CONSULTA / EDIÇÃO DE RESERVAS & ÁREA ADMIN
+================================================ */
+.consulta-section {
+  margin-top: 2.5rem;
+}
+
+.consulta-card {
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: clamp(1.25rem, 4vw, 2rem);
+}
+
+.consulta-card h2 {
+  font-size: 1.4rem;
+  color: var(--espresso);
+  margin-bottom: 0.4rem;
+}
+
+.consulta-desc {
+  color: var(--mocha);
+  margin-bottom: 1.25rem;
+  font-size: 0.95rem;
+}
+
+.consulta-form {
+  display: grid;
+  gap: 0.85rem;
+  align-items: end;
+}
+
+.alerta-msg {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.93rem;
+  font-weight: 500;
+}
+
+.alerta-msg[hidden] {
+  display: none;
+}
+
+.alerta-msg.erro-msg {
+  background: #fff2f0;
+  border: 1px solid #f5c2bd;
+  color: var(--cereja);
+}
+
+.alerta-msg.sucesso-msg {
+  background: #eaf5ea;
+  border: 1px solid #b7e1bc;
+  color: #1e7e34;
+}
+
+.alerta-msg.info-msg {
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  color: var(--mocha);
+}
+
+.resultados-lista {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.reserva-card {
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: 1.25rem;
+}
+
+.reserva-card-topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--linha);
+}
+
+.codigo-tag {
+  font-family: monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--espresso);
+  background: var(--latte);
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+}
+
+.status-badge {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+}
+
+.status-pendente {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status-aceita {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-recusada {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.status-cancelada {
+  background: #e2e3e5;
+  color: #495057;
+}
+
+.reserva-detalhes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.5rem 1.25rem;
+  font-size: 0.95rem;
+  margin-bottom: 0.85rem;
+}
+
+.reserva-detalhes p {
+  margin: 0;
+}
+
+.reserva-resposta {
+  background: #fff;
+  border-left: 4px solid var(--mocha);
+  padding: 0.65rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  margin-bottom: 0.85rem;
+}
+
+.reserva-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.botao-pequeno {
+  min-height: 2.35rem;
+  padding: 0.45rem 1rem;
+  font-size: 0.9rem;
+  width: auto;
+}
+
+.botao-sucesso {
+  background: #1e7e34;
+  border-color: #1e7e34;
+  color: #fff;
+}
+
+.botao-sucesso:hover {
+  background: #166127;
+  border-color: #166127;
+}
+
+.botao-perigo {
+  background: transparent;
+  color: var(--cereja);
+  border-color: var(--cereja);
+}
+
+.botao-perigo:hover {
+  background: #fff2f0;
+  color: #8c2a21;
+  border-color: #8c2a21;
+}
+
+.edicao-inline {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--linha);
+}
+
+.edicao-inline[hidden] {
+  display: none;
+}
+
+.codigo-destaque-box {
+  background: var(--papel);
+  border: 1.5px dashed var(--mocha);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+.codigo-destaque-box strong {
+  display: block;
+  font-family: monospace;
+  font-size: 1.25rem;
+  color: var(--espresso);
+  margin-top: 0.25rem;
+}
+
+/* Login do Administrador */
+.admin-login-wrapper {
+  max-width: 460px;
+  margin: 2rem auto;
+}
+
+.admin-login-card {
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  box-shadow: 0 8px 24px rgba(46, 27, 18, 0.08);
+}
+
+.admin-login-card h1 {
+  font-size: 1.8rem;
+  color: var(--espresso);
+  margin-bottom: 0.4rem;
+}
+
+.admin-login-sub {
+  color: var(--mocha);
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-dica {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--linha);
+  font-size: 0.85rem;
+  color: var(--mocha);
+}
+
+/* Painel do Administrador */
+.admin-topo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-topo-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.admin-usuario {
+  font-weight: 600;
+  color: var(--mocha);
+}
+
+.admin-resumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-stat {
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: 1rem;
+  text-align: center;
+}
+
+.admin-stat strong {
+  display: block;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.75rem;
+  color: var(--espresso);
+}
+
+.admin-stat span {
+  font-size: 0.85rem;
+  color: var(--mocha);
+}
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.admin-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.admin-cards-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.admin-painel[hidden] {
+  display: none;
+}
+
+.mensagem-card {
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-left: 4px solid var(--cereja);
+  border-radius: var(--raio);
+  padding: 1.15rem 1.25rem;
+}
+
+.mensagem-card.lida {
+  border-left-color: var(--linha);
+  opacity: 0.85;
+}
+
+.mensagem-texto {
+  margin: 0.65rem 0 0.85rem;
+  white-space: pre-line;
+  color: var(--tinta);
+}
+
+.modal-card.modal-alinhado-esquerda {
+  text-align: left;
+  max-width: 500px;
+}
+
+.modal-card.modal-alinhado-esquerda .modal-acoes {
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* ================================================
+   8. RESPONSIVIDADE & ACESSIBILIDADE
 ================================================ */
 @media (min-width: 640px) {
   .linha {
@@ -1193,6 +1540,10 @@ body.pagina-reserva {
 
   .linha.tres {
     grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .consulta-form {
+    grid-template-columns: 1fr auto;
   }
 
   .acoes {
@@ -1205,6 +1556,11 @@ body.pagina-reserva {
 
   .pagina-reserva form .botao {
     min-width: 14rem;
+  }
+
+  .pagina-reserva .consulta-form .botao,
+  .pagina-reserva .edicao-inline .botao {
+    min-width: auto;
   }
 }
 

@@ -95,12 +95,17 @@
               placeholder="Aniversário, cadeirinha de bebê, mesa perto da janela…"></textarea>
           </div>
 
-          <button type="submit" class="botao">Solicitar reserva</button>
+          <button type="submit" class="botao" id="btn-solicitar-reserva">Solicitar reserva</button>
+          <div id="erro-geral-reserva" class="alerta-msg erro-msg" role="alert" hidden></div>
         </form>
 
         <div id="confirmacao" class="confirmacao" hidden tabindex="-1">
-          <h2>Quase lá!</h2>
-          <p>Confira os dados e envie pelo WhatsApp para a cafeteria confirmar sua mesa.</p>
+          <h2>Reserva registrada!</h2>
+          <p>Sua solicitação foi salva. Guarde o código abaixo para acompanhar, editar ou cancelar sua reserva, e envie pelo WhatsApp se desejar agilizar o contato.</p>
+          <div class="codigo-destaque-box">
+            <span>Código de acompanhamento</span>
+            <strong id="codigo-gerado">—</strong>
+          </div>
           <dl id="resumo"></dl>
           <div class="acoes">
             <a id="link-whatsapp" class="botao" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
@@ -119,11 +124,29 @@
           os detalhes.</p>
       </aside>
     </div>
+
+    <section class="consulta-section" id="consulta-reserva" aria-labelledby="titulo-consulta">
+      <div class="consulta-card">
+        <h2 id="titulo-consulta">Consultar, editar ou cancelar reserva</h2>
+        <p class="consulta-desc">Informe o código de acompanhamento (ex.: ARM-1A2B3C) ou o e-mail usado na reserva.</p>
+
+        <form id="form-consulta" class="consulta-form" novalidate>
+          <div class="campo" style="margin-bottom: 0;">
+            <label for="busca-termo">Código ou E-mail</label>
+            <input type="text" id="busca-termo" name="busca" placeholder="Ex.: ARM-1A2B3C ou voce@email.com" required>
+          </div>
+          <button type="submit" class="botao" id="btn-consultar">Consultar reserva</button>
+        </form>
+
+        <div id="consulta-feedback" class="alerta-msg" role="status" aria-live="polite" hidden></div>
+        <div id="resultados-consulta" class="resultados-lista"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="rodape">
     <p>© 2026 Cafeteria Aroma. Feito com amor, café e carinho.</p>
-    <p><a href="sobre.html#localizacao">Localização</a></p>
+    <p><a href="sobre.html#localizacao">Localização</a> · <a href="admin-login.html">Área do Administrador</a></p>
   </footer>
 
   <!-- Janela de confirmação de reserva -->

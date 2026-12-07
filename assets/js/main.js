@@ -1,7 +1,7 @@
 "use strict";
 
 // ================================================
-// Formulário de Contato — validação e feedback
+// Formulário de Contato — envio ao back-end PHP
 // (Compartilhado entre Início e Sobre Nós)
 // ================================================
 document.addEventListener("DOMContentLoaded", () => {
@@ -11,7 +11,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!form || !feedback || !btnEnviar) return;
 
-  form.addEventListener("submit", (e) => {
+  const endpointContato = window.location.pathname.includes("/pages/")
+    ? "../backend/contato.php"
+    : "backend/contato.php";
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const nome = document.getElementById("nome").value.trim();
@@ -24,16 +28,31 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // Simulação de envio (substituir por fetch para backend/contato.php)
     btnEnviar.disabled = true;
     btnEnviar.textContent = "Enviando...";
+    feedback.textContent = "";
 
-    setTimeout(() => {
-      feedback.textContent = "✅ Mensagem enviada com sucesso! Em breve entraremos em contato.";
+    try {
+      const resp = await fetch(endpointContato, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ acao: "enviar", nome, email, mensagem })
+      });
+      const json = await resp.json();
+
+      if (!resp.ok || !json.sucesso) {
+        throw new Error(json.erro || "Não foi possível enviar sua mensagem.");
+      }
+
+      feedback.textContent = "✅ " + (json.mensagem || "Mensagem enviada com sucesso! Em breve entraremos em contato.");
       feedback.style.color = "#27ae60";
       form.reset();
+    } catch (err) {
+      feedback.textContent = "⚠️ " + (err.message || "Erro ao conectar ao servidor.");
+      feedback.style.color = "#c0392b";
+    } finally {
       btnEnviar.disabled = false;
       btnEnviar.textContent = "Enviar Mensagem";
-    }, 1200);
+    }
   });
 });
